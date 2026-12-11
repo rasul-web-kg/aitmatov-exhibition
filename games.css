@@ -1,0 +1,97 @@
+.games-section,.facts-section {
+  padding:clamp(40px,7vw,96px) var(--gutter);
+  border-top:1px solid var(--line);
+}
+.games-section { background:linear-gradient(160deg,var(--surface),var(--ground) 60%); }
+.game-picker { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; max-width:830px; margin:26px 0 16px; }
+.game-choice,.game-answer {
+  border:1px solid var(--line); color:var(--text); background:var(--ground);
+  border-radius:11px; padding:12px 15px; min-height:48px; text-align:start;
+  transition:border-color .24s,background-color .24s,translate .24s;
+}
+.game-choice:hover,.game-answer:not(:disabled):hover { border-color:var(--accent); translate:0 -2px; }
+.game-choice[aria-pressed="true"] { background:var(--accent); color:var(--ground); font-weight:650; }
+.game-workspace { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.78fr); overflow:hidden; border:1px solid var(--line); border-radius:18px; background:var(--surface); }
+.game-workspace[data-game-mode="ship"] { grid-template-columns:1fr; }
+.game-workspace[data-game-mode="books"]::after { content:""; min-height:100%; background:linear-gradient(90deg,var(--surface),transparent 50%),url(images/books/jamila.png) center 40%/cover; }
+.character-stage {
+  position:relative; display:grid; grid-template-rows:minmax(320px,1fr) auto; min-width:0;
+  padding:15px 16px 16px; overflow:hidden; border-inline-start:1px solid var(--line);
+  background:radial-gradient(ellipse at 50% 38%,#54737f75,transparent 63%),linear-gradient(140deg,#1d2934,#10131d 79%);
+  color:#e5edf5;
+}
+.character-stage[hidden] { display:none; }
+.character-spotlight { position:relative; display:grid; place-items:center; min-height:100%; isolation:isolate; overflow:hidden; }
+.character-spotlight::after {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(0deg,#121924b5,transparent 20%,transparent 80%,#12192436);
+  opacity:1;
+}
+.character-cutout {
+  height:clamp(320px,40vw,580px); max-width:100%; aspect-ratio:307/512;
+  filter:brightness(0) drop-shadow(1px 0 0 #94b5c4) drop-shadow(-1px 0 0 #94b5c4) drop-shadow(0 -1px 0 #94b5c4) drop-shadow(0 0 13px #abdaee63);
+  opacity:.87; transform:scale(.98);
+}
+.character-cutout img { width:100%; height:100%; display:block; }
+.character-stage[data-revealed="true"] .character-cutout {
+  filter:brightness(1) drop-shadow(1px 0 0 transparent) drop-shadow(-1px 0 0 transparent) drop-shadow(0 -1px 0 transparent) drop-shadow(0 12px 26px #0b101dd0);
+  opacity:1; transform:scale(1); transition:filter .68s ease,opacity .68s ease,transform .68s ease;
+}
+.character-stage[data-revealed="true"] .character-spotlight::after { opacity:.28; transition:opacity .7s ease; }
+.character-stage figcaption { display:flex; flex-wrap:wrap; gap:4px 14px; justify-content:space-between; padding-top:12px; border-top:1px solid #c2e4ff50; }
+.character-stage figcaption span { color:#b2c4d4; font-size:.81rem; }
+.character-stage figcaption a { color:#cfedff; text-decoration:underline; }
+.game-sheet { padding:clamp(18px,3.8vw,56px); }
+.game-workspace[data-game-mode="ship"] .game-sheet { width:min(100%,860px); margin-inline:auto; }
+.intro-game { color:var(--muted); margin-bottom:21px; line-height:1.55; }
+.game-round { display:flex; flex-wrap:wrap; justify-content:space-between; gap:7px; font-size:.84rem; color:var(--accent); }
+.game-progress { display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); gap:5px; margin:9px 0 22px; }
+.game-progress span { height:4px; border-radius:3px; background:var(--line); }
+.game-progress [data-mark="right"],.game-progress [data-mark="current"] { background:var(--accent); }
+.game-progress [data-mark="wrong"] { background:#ca797d; }
+.game-sheet h3 { margin:0 0 18px; font:400 clamp(1.28rem,3vw,2.6rem)/1.2 var(--serif); }
+.game-sheet h3:focus { outline:none; }
+.game-answers { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.game-answer { overflow-wrap:anywhere; }
+.game-answer:disabled { cursor:default; opacity:.75; }
+.game-answer[data-result="right"] { border-color:#b8d8bd; color:#d7f3dc; background:#203d32; opacity:1; }
+.game-answer[data-result="wrong"] { border-color:#dba09d; color:#ffceca; background:#4a2833; opacity:1; }
+.game-feedback { min-height:1.7em; margin:15px 0 5px; color:var(--muted); }
+.game-feedback.is-correct { color:#c8e8ca; }
+.game-feedback.is-incorrect { color:#f4bcb6; }
+.game-sheet button[hidden],.shipyard[hidden] { display:none; }
+.shipyard { position:relative; display:grid; place-items:center; min-height:clamp(240px,42vw,650px); padding:clamp(38px,5vw,80px) 3% 45px; overflow:hidden; isolation:isolate; background:#18283b url(images/backgrounds/issyk-kul.png) center 66%/cover; }
+.shipyard::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg,#101a2b88,transparent 48%,#10162ade); }
+.ship-model { position:relative; width:min(91%,1120px); line-height:0; }
+.ship-model img { width:100%; height:auto; display:block; }
+.ship-outline { opacity:.13; filter:grayscale(1) brightness(1.8); }
+.ship-piece { position:absolute; inset:0; clip-path:inset(var(--piece-top) 0 var(--piece-bottom) 0); animation:ship-fit .95s cubic-bezier(.19,.8,.3,1) both; }
+@keyframes ship-fit { from { opacity:0; translate:0 -21px; } to { opacity:1; translate:0 0; } }
+.ship-complete .ship-model { animation:ship-on-water 5.4s ease-in-out 1s infinite alternate; }
+@keyframes ship-on-water { from { translate:0 0; rotate:-.2deg; } to { translate:0 -7px; rotate:.2deg; } }
+.shipyard-label { position:absolute; inset-inline:clamp(14px,3vw,34px); bottom:13px; display:flex; justify-content:space-between; gap:10px; color:#eaf1ff; font-size:.85rem; }
+.facts-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 20px; margin-top:clamp(19px,4vw,46px); align-items:start; }
+.facts-grid details { border-bottom:1px solid var(--line); }
+.facts-grid summary { display:grid; grid-template-columns:3ch minmax(0,1fr) auto; align-items:baseline; gap:10px; padding:11px 0; cursor:pointer; list-style:none; }
+.facts-grid summary::-webkit-details-marker { display:none; }
+.facts-grid summary::after { content:"+"; color:var(--accent); }
+.facts-grid details[open] summary::after { content:"−"; }
+.fact-number { color:var(--accent); font-variant-numeric:tabular-nums; font-size:.82rem; }
+.fact-body { padding:0 10px 15px 3ch; color:var(--muted); }
+.facts-grid details[open] .fact-body { animation:fact-in .3s ease-out both; }
+@keyframes fact-in { from { opacity:0; translate:0 -5px; } to { opacity:1; translate:0 0; } }
+.fact-body a { display:inline-block; margin-top:9px; color:var(--accent); }
+.fact-body a:hover { text-decoration:underline; }
+@media(max-width:680px) {
+  .game-workspace { grid-template-columns:1fr; }
+  .game-workspace[data-game-mode="books"]::after { display:none; }
+  .character-stage { grid-row:1; grid-template-rows:minmax(196px,1fr) auto; border-inline-start:0; border-bottom:1px solid var(--line); }
+  .character-cutout { height:clamp(196px,60vw,310px); }
+  .game-picker { gap:5px; }
+  .game-choice { font-size:.82rem; padding:8px; }
+  .game-answer { font-size:.88rem; padding:9px 11px; }
+  .facts-grid { grid-template-columns:1fr; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .ship-piece,.ship-complete .ship-model,.facts-grid details[open] .fact-body { animation:none!important; }
+}

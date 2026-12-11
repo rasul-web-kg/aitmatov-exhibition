@@ -1,0 +1,11 @@
+/output/
+/publish-aitmatov/
+/aitmatov-*-deploy.tar.gz
+/aitmatov-deploy.tar.gz
+/audio/copy_*.mp4
+/audio/author-ru.wav
+/site.js
+/style.css
+/.env
+/.env.*
+/.openai/
